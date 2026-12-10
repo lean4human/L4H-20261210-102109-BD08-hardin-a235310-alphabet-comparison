@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index pair (1,1) is included and gives a 2 by 2 array. Zero is excluded in either coordinate.",
+      "clause": "positive-indices",
+      "conclusion": "For every admissible index pair, both successive equalities of the three indexed counts are required.",
+      "definitions": "The indices label the positive OEIS table and denote one less than the corresponding row and column dimensions.",
+      "dependencies": "The bounds use the natural-number order from Mathlib and are independent of the imported upstream solution.",
+      "hypotheses": "OFFSET 1,1 and the frozen prose both give the two lower bounds, implemented as 1 ≤ n and 1 ≤ k.",
+      "nonvacuity": "The pair (1,1) satisfies both lower bounds, and choosing any positive value for one index allows any positive value for the other.",
+      "quantifiers": "The outer binders range independently over all natural numbers n and k, with a separate lower bound for each.",
+      "scope_and_credit": "Hardin’s OFFSET fixes this positive-index convention, and both Lean files express it using ordinary natural-number inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last symbols are 0 and M. Indices equal to 1 give two positions in the corresponding direction.",
+      "clause": "array-domain",
+      "conclusion": "Each literal array over the stated alphabet is a function with the displayed product as domain and the stated alphabet as codomain.",
+      "definitions": "The product of Fin (n + 1) and Fin (k + 1) is the position set, and Fin (M + 1) gives the inclusive alphabet.",
+      "dependencies": "The grid definition uses Mathlib finite ordinal types, their product, and ordinary functions, with no external counting formula.",
+      "hypotheses": "Natural-number parameters give the intended finite domains. Their three specializations in the conclusion have maxima 5, 6 and 7.",
+      "nonvacuity": "Zero lies in every alphabet, so the underlying grid type has a constant function for every size before imposing legality.",
+      "quantifiers": "For each fixed M, n and k, entries are assigned at every ordered row-column pair, independently of how the local constraint is checked.",
+      "scope_and_credit": "Hardin gives the two dimensions in NAME and COMMENTS. The Lean grid records every position explicitly for those dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=k=1 there is one block. At the largest possible start, succ reaches the last valid row or column.",
+      "clause": "block-legality",
+      "conclusion": "Legal asserts exactly that all the block differences meet the prescribed magnitude, with either sign allowed at each block.",
+      "definitions": "The corner values at (r,c), (r,c+1), (r+1,c), (r+1,c+1) appear as a,b,c,d respectively in the frozen prose.",
+      "dependencies": "The formal condition uses Fin.castSucc, Fin.succ and Int.natAbs from Mathlib, with integer casts applied before subtraction.",
+      "hypotheses": "For each block the difference of the two diagonal sums is taken in the integers and its absolute value is required to equal the given stress S.",
+      "nonvacuity": "The alternating assignments 0 and S/2 by row-plus-column parity give the required magnitude for all sizes and all three listed pairs.",
+      "quantifiers": "The universal r : Fin n and c : Fin k range over all starts of contiguous blocks, with no omitted starting position.",
+      "scope_and_credit": "Hardin’s NAME and COMMENTS describe a diagonal difference of the stated magnitude. EXAMPLE exhibits both signs in adjacent blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-block case uses the same subtype. A rectangular dimension of two changes the number of starts and preserves the counting rule.",
+      "clause": "literal-count",
+      "conclusion": "Position-sensitive functions are counted one per distinct array, with all row and column labels retained.",
+      "definitions": "The subtype restricts the finite grid type to arrays satisfying Legal. Nat.card gives the number of elements of this subtype.",
+      "dependencies": "A function space with finite domain and codomain is finite, and restriction by a predicate preserves finiteness for Nat.card.",
+      "hypotheses": "The codomain fixes the alphabet and the subtype condition imposes the prescribed stress on every contiguous block.",
+      "nonvacuity": "For the three specified pairs, a parity assignment uses S/2 at most M and provides a member of each legal subtype.",
+      "quantifiers": "The count is taken separately for each fixed tuple M, S, n, k over all functions satisfying the universal block condition.",
+      "scope_and_credit": "The OEIS NAME counts arrays. Lean interprets these as indexed objects and uses the original literal counts in the two equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction applies to n=k=1 and to each rectangle with only one block along one of its directions.",
+      "clause": "three-way-equality",
+      "conclusion": "NAME identifies the first count with T(n,k). Transitivity identifies the last count with the first, so the chain expresses the two comparisons with the baseline.",
+      "definitions": "Substituting i=1,2,3 into M=4+i and S=4+2i gives the three fixed pairs (5,6), (6,8) and (7,10).",
+      "dependencies": "The frozen proposition uses just the local counting definitions and Mathlib. The separate proof wrapper cites the fixed upstream a235310.",
+      "hypotheses": "Both lower bounds precede the conjunction, so they apply jointly to the comparison of all three parametrizations.",
+      "nonvacuity": "Every listed stress is even and its half belongs to the chosen alphabet, so the legal array families are inhabited at every admissible size.",
+      "quantifiers": "For arbitrary positive n and k, both consecutive equalities hold at the very same ordered index pair.",
+      "scope_and_credit": "Hardin supplies the empirical three-case comparison. The fixed TrureTuring a235310 proves both equalities, and the tentative extension and recurrences have separate source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01a5bedcc118c15785a2a22da73ab458ecf0f98f3dcae047790d87d10bc8f236",
+  "repository": "lean4human/L4H-20261210-102109-BD08-hardin-a235310-alphabet-comparison",
+  "reviewer_operation": "site-review-gYBuU6s2F31sOw7eDVm3SJcR-i0sTnp54_7hQpROjSs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "NAME sets the baseline T(n,k)=C(5,6;n,k), and OFFSET 1,1 fixes the two positive indices. COMMENTS supplies the full block condition and both further comparisons through i=1,2,3. The frozen text and Lean preserve the two dimensions, inclusive alphabet, absolute stress in every contiguous block, indexed counting and both equalities. The parenthetical alphabet extension and the FORMULA recurrences are separately located in the source.",
+  "source_digest": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1",
+  "target_id": "proposition"
+}
