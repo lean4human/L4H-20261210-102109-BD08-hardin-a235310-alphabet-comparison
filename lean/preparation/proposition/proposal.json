@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two table indices $n$ and $k$ range independently over the positive integers.",
+      "id": "positive-indices",
+      "lean_fragment": "  ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $C(M,S;n,k)$ count the $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,M\\}$",
+      "id": "array-domain",
+      "lean_fragment": "abbrev HardinA235310.Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a contiguous block with top row $(a,b)$ and bottom row $(c,d)$, the condition is $\\lvert(a+d)-(b+c)\\rvert=S$.",
+      "id": "block-legality",
+      "lean_fragment": "def HardinA235310.Legal {M n k : ℕ} (S : ℕ) (a : HardinA235310.Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs\n      (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row and column positions are distinguished when counting arrays.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def HardinA235310.C (M S n k : ℕ) : ℕ :=\n  Nat.card {a : HardinA235310.Grid M n k // HardinA235310.Legal S a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for all $n,k\\ge 1$,\n$$C(5,6;n,k)=C(6,8;n,k)=C(7,10;n,k).$$",
+      "id": "three-way-equality",
+      "lean_fragment": "  ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k →\n    HardinA235310.C 5 6 n k = HardinA235310.C 6 8 n k ∧\n      HardinA235310.C 6 8 n k = HardinA235310.C 7 10 n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses both consecutive equalities between counts of indexed arrays over the three explicit alphabet and stress pairs in OEIS A235310.",
+      "credit": "R. H. Hardin recorded the empirical comparison in OEIS A235310. The TrureTuring team proved this scope in the fixed declaration a235310.",
+      "motivation": "The empirical comparison tests whether raising the alphabet maximum and the required diagonal difference together preserves the number of arrays at each positive rectangular size.",
+      "statement": "For positive integers $n,k$, let $C(M,S;n,k)$ count the $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,M\\}$ in which every contiguous $2\\times 2$ block has an absolute difference of $S$ between its two diagonal sums. The row and column positions are distinguished when counting arrays.\n\nProve that for all $n,k\\ge 1$,\n$$C(5,6;n,k)=C(6,8;n,k)=C(7,10;n,k).$$",
+      "title": "Hardin’s alphabet comparison for constant-stress arrays (OEIS A235310)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题用两条连续等式表达 A235310 明列的三组参数下带坐标数组的计数相同。",
+      "credit": "R. H. Hardin 在 OEIS A235310 记下经验观察，TrureTuring 团队在固定声明 a235310 中证明了这两条等式。",
+      "motivation": "原题考察同步增大数组字母表的上界和每个子块的规定对角线差值时，所有正下标矩形的计数是否保持相同。",
+      "statement": "设 $n,k$ 为正整数。记 $C(M,S;n,k)$ 为满足下列条件的 $(n+1)\\times(k+1)$ 数组的个数。各项取值于 $\\{0,1,\\ldots,M\\}$，且每个连续的 $2\\times 2$ 子块的主对角线元素和与副对角线元素和之差的绝对值均为 $S$。计数时区分每个行列位置。\n\n证明对所有 $n,k\\ge 1$，\n$$C(5,6;n,k)=C(6,8;n,k)=C(7,10;n,k).$$",
+      "title": "Hardin 的恒定应力数组字母表比较猜想（OEIS A235310）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102109-BD08-hardin-a235310-alphabet-comparison",
+  "review_scope": {
+    "boundary_cases": "The positive indices include n=k=1, giving one two-by-two block, and include all rectangles with one block along either dimension. Zero in either table index is outside the scope.",
+    "correspondence": {
+      "conclusion": "For each admissible n and k, the count for (5,6) equals the count for (6,8), and the latter equals the count for (7,10). Together they equate all counts to T(n,k).",
+      "correspondence": "The frozen grid and block definitions implement the NAME and COMMENTS literally. The two equalities combine the two nonbaseline comparisons in COMMENTS with NAME’s baseline identity.",
+      "definitions": "The grid is a position-indexed function into Fin (M + 1). Legality applies Int.natAbs to the integer difference of the two diagonal sums in each contiguous block. The count is the cardinality of the legal subtype.",
+      "hypotheses": "Both indices range independently over the positive integers. The target fixes the alphabet and stress pairs in the conclusion, and legality checks all adjacent row and column starts.",
+      "reviewer": "site-review-gYBuU6s2F31sOw7eDVm3SJcR-i0sTnp54_7hQpROjSs",
+      "scope": "The frozen claim concerns i=1,2,3 in COMMENTS for all positive rectangles. The parenthetical extension and the FORMULA recurrence claims have separate source coordinates.",
+      "source_statement": "OEIS A235310 NAME defines T(n,k) at alphabet maximum 5 and stress 6. COMMENTS compares the counts for the three listed values i=1,2,3, and OFFSET begins at 1,1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own grid, legality and count. The separate Solution.lean invokes TrureTuring’s a235310 at its pinned revision.",
+    "domains": "The parameters and table indices are natural numbers. The row and column positions form a product of finite ordinals, and each entry lies in the inclusive alphabet from 0 through M.",
+    "nonvacuity": "For each listed stress, assigning S/2 at even row-plus-column parity and zero at odd parity gives a legal array of every positive rectangular size.",
+    "preparer": "site-publication-d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
+    "reviewer": "site-review-gYBuU6s2F31sOw7eDVm3SJcR-i0sTnp54_7hQpROjSs",
+    "source_sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1",
+    "target_digest": "348e99b9f8e4a69807ae5854058f471ffdb1b649790470eb6d4a732b3d6a7c85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235310, revision 7, COMMENTS (%C), the paragraph beginning “Empirical: T(n,k)”, for the listed i = 1, 2, 3. NAME (%N) defines the baseline and OFFSET (%O) reads “1,1”.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin records the comparison as empirical in OEIS A235310. The TrureTuring team proves both equalities for all positive indices in D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA235280A235310Alphabet.a235310 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
+    "sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1"
+  },
+  "source_digest": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1",
+  "sources": {
+    "README.md": {
+      "sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Indexed arrays with `n + 1` rows, `k + 1` columns, and entries from zero through `M`. -/\nabbrev HardinA235310.Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)\n\n/-- The absolute difference between the two diagonal sums is `S` in each contiguous block. -/\ndef HardinA235310.Legal {M n k : ℕ} (S : ℕ) (a : HardinA235310.Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs\n      (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S\n\n/-- Count legal arrays with each position distinguished. -/\nnoncomputable def HardinA235310.C (M S n k : ℕ) : ℕ :=\n  Nat.card {a : HardinA235310.Grid M n k // HardinA235310.Legal S a}\n\n/-- OEIS A235310, COMMENTS, for the three listed values of i. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k →\n    HardinA235310.C 5 6 n k = HardinA235310.C 6 8 n k ∧\n      HardinA235310.C 6 8 n k = HardinA235310.C 7 10 n k\n",
+    "state": "preparing",
+    "target_digest": "348e99b9f8e4a69807ae5854058f471ffdb1b649790470eb6d4a732b3d6a7c85"
+  },
+  "target_id": "proposition"
+}
