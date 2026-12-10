@@ -24,6 +24,30 @@
           "value": "这个比较考察字母表上界与规定的对角线差同时增大时，每一种矩形尺寸的数组计数是否保持不变。三组参数都有 $2M-S=4$。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive indices include n=k=1, giving one two-by-two block, and include all rectangles with one block along either dimension. Zero in either table index is outside the scope.",
+        "correspondence": {
+          "conclusion": "For each admissible n and k, the count for (5,6) equals the count for (6,8), and the latter equals the count for (7,10). Together they equate all counts to T(n,k).",
+          "correspondence": "The frozen grid and block definitions implement the NAME and COMMENTS literally. The two equalities combine the two nonbaseline comparisons in COMMENTS with NAME’s baseline identity.",
+          "definitions": "The grid is a position-indexed function into Fin (M + 1). Legality applies Int.natAbs to the integer difference of the two diagonal sums in each contiguous block. The count is the cardinality of the legal subtype.",
+          "hypotheses": "Both indices range independently over the positive integers. The target fixes the alphabet and stress pairs in the conclusion, and legality checks all adjacent row and column starts.",
+          "reviewer": "site-review-gYBuU6s2F31sOw7eDVm3SJcR-i0sTnp54_7hQpROjSs",
+          "scope": "The frozen claim concerns i=1,2,3 in COMMENTS for all positive rectangles. The parenthetical extension and the FORMULA recurrence claims have separate source coordinates.",
+          "source_statement": "OEIS A235310 NAME defines T(n,k) at alphabet maximum 5 and stress 6. COMMENTS compares the counts for the three listed values i=1,2,3, and OFFSET begins at 1,1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own grid, legality and count. The separate Solution.lean invokes TrureTuring’s a235310 at its pinned revision.",
+        "domains": "The parameters and table indices are natural numbers. The row and column positions form a product of finite ordinals, and each entry lies in the inclusive alphabet from 0 through M.",
+        "evidence": {
+          "audit_sha256": "11716b10c5434c18d3d7f7a2ec0669611ae618cd448e857e2995c3b1db806859",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01a5bedcc118c15785a2a22da73ab458ecf0f98f3dcae047790d87d10bc8f236"
+        },
+        "nonvacuity": "For each listed stress, assigning S/2 at even row-plus-column parity and zero at odd parity gives a legal array of every positive rectangular size.",
+        "preparer": "site-publication-d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
+        "reviewer": "site-review-gYBuU6s2F31sOw7eDVm3SJcR-i0sTnp54_7hQpROjSs",
+        "source_sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1",
+        "target_digest": "348e99b9f8e4a69807ae5854058f471ffdb1b649790470eb6d4a732b3d6a7c85"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
         "sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "348e99b9f8e4a69807ae5854058f471ffdb1b649790470eb6d4a732b3d6a7c85"
     }
   }
