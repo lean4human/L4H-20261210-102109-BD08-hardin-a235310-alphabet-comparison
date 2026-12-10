@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102109-BD08-hardin-a235310-alphabet-comparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$, let $C(M,S;n,k)$ count the $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,M\\}$ in which every contiguous $2\\times 2$ block has an absolute difference of $S$ between its two diagonal sums. The row and column positions are distinguished when counting arrays.\n\nProve that for all $n,k\\ge 1$,\n$$C(5,6;n,k)=C(6,8;n,k)=C(7,10;n,k).$$",
+          "title": "Hardin’s alphabet comparison for constant-stress arrays (OEIS A235310)",
+          "value": "The comparison asks whether increasing the alphabet maximum and the prescribed diagonal difference together preserves the count for every positive rectangular size. The three pairs have the same value of $2M-S=4$."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为正整数。记 $C(M,S;n,k)$ 为满足下列条件的 $(n+1)\\times(k+1)$ 数组的个数。各项取值于 $\\{0,1,\\ldots,M\\}$，且每个连续的 $2\\times 2$ 子块的主对角线元素和与副对角线元素和之差的绝对值均为 $S$。计数时区分每个行列位置。\n\n证明对所有 $n,k\\ge 1$，\n$$C(5,6;n,k)=C(6,8;n,k)=C(7,10;n,k).$$",
+          "title": "Hardin 的恒定应力数组字母表比较猜想（OEIS A235310）",
+          "value": "这个比较考察字母表上界与规定的对角线差同时增大时，每一种矩形尺寸的数组计数是否保持不变。三组参数都有 $2M-S=4$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235310, revision 7, COMMENTS (%C), the paragraph beginning “Empirical: T(n,k)”, for the listed i = 1, 2, 3. NAME (%N) defines the baseline and OFFSET (%O) reads “1,1”.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin records the comparison as empirical in OEIS A235310. The TrureTuring team proves both equalities for all positive indices in D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA235280A235310Alphabet.a235310 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "d6b0b9864c0b8d7da7975db2740a72ee4715bc9e",
+        "sha256": "9b8cc8d5bdbc9b045441f0ace8d90a21e9fdb2e1b19328f3b4fbfd246678e5e1"
+      },
+      "state": "preparing",
+      "target_digest": "348e99b9f8e4a69807ae5854058f471ffdb1b649790470eb6d4a732b3d6a7c85"
+    }
+  }
 }
